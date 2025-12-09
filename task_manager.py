@@ -1,13 +1,14 @@
 
 from storage import load_tasks, save_tasks
 
-def add_task(title, description=None):
+def add_task(title, description=None, due_date=None):
     tasks = load_tasks()
     next_id = max([task['id'] for task in tasks], default=0) + 1
     new_task = {
         'id': next_id,
         'title': title,
         'description': description if description else "",
+        'due_date': due_date if due_date else "",
         'completed': False
     }
     tasks.append(new_task)
@@ -19,11 +20,13 @@ def list_tasks():
     if not tasks:
         print("[!] No tasks found.")
         return
+    sorted_tasks = sorted(tasks, key=lambda t: t['due_date'] if t['due_date'] else "9999-12-31")
     print("\nYour Tasks:")
-    for task in tasks:
+    for task in sorted_tasks:
         status = "Completed" if task['completed'] else "Pending"
         desc = task['description'] if task['description'] else ""
-        print(f"[{task['id']}] {task['title']} - {desc} [{status}]")
+        due = task['due_date'] if task['due_date'] else "No due date"
+        print(f"[{task['id']}] {task['title']} - {desc} [{status}] Due: {due}")
 
 def mark_complete(task_id):
     tasks = load_tasks()

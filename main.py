@@ -22,7 +22,8 @@ def main():
                 print("[!] Task title cannot be empty.")
                 continue
             desc = input("Task Description (optional): ").strip()
-            add_task(title, desc)
+            due_date = input("Due Date (YYYY-MM-DD, optional): ").strip()
+            add_task(title, desc, due_date)
         elif user_input == "3":
             task_id_input = input("Enter Task ID to mark as complete: ")
             if not task_id_input.isdigit():

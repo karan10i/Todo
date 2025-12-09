@@ -40,8 +40,8 @@ Personal Notes & Challenges:
 - Error handling was a bit tricky, especially for user input and file operations. I added checks for empty titles and invalid IDs.
 - I avoided using any external libraries to keep things simple and portable.
 - The hardest part was making sure the CLI feels natural and user-friendly, with clear prompts and messages.
-- If I had more time, I'd add due dates and sorting, but the current version covers all the basics.
 
 Extra:
+-  I added due dates and sorting, the current version covers all the basics.
 - No external dependencies required for basic functionality.
 - For bonus features, you can extend the data model and logic as needed.
